@@ -1,5 +1,5 @@
 type IFragmentHandler = (fragment: Node) => void
-type ISelectorHandlers = [string, (el: Element) => void][]
+type ISelectorHandlers = [string, (el: Element) => any][]
 
 function getNodes(rootElem: Node, type: number) {
   function filterNone() {
@@ -38,7 +38,10 @@ const oncopy = (handlers: ISelectorHandlers = [], fragmentHandler?: IFragmentHan
       if (!handler[0] || !handler[1]) return
 
       fragment.querySelectorAll(handler[0]).forEach((el) => {
-        handler[1](el)
+        const result = handler[1](el)
+        if (result) {
+          el.replaceWith(result)
+        }
       })
     })
 

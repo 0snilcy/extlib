@@ -29,7 +29,10 @@ var oncopy = (handlers = [], fragmentHandler) => {
       if (!handler[0] || !handler[1])
         return;
       fragment.querySelectorAll(handler[0]).forEach((el) => {
-        handler[1](el);
+        const result = handler[1](el);
+        if (result) {
+          el.replaceWith(result);
+        }
       });
     });
     if (fragmentHandler) {
