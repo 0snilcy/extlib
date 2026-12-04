@@ -65,8 +65,7 @@ const oncopy = (handlers: ISelectorHandlers = [], fragmentHandler?: IFragmentHan
   })
 }
 
-const copy = () => {
-  const text = 'Example text to appear on clipboard'
+const copy = (text: string) => {
   navigator.clipboard.writeText(text).then(
     function () {
       console.log('Async: Copying to clipboard was successful!')

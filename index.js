@@ -47,8 +47,7 @@ var oncopy = (handlers = [], fragmentHandler) => {
     event.preventDefault();
   });
 };
-var copy = () => {
-  const text = "Example text to appear on clipboard";
+var copy = (text) => {
   navigator.clipboard.writeText(text).then(function() {
     console.log("Async: Copying to clipboard was successful!");
   }, function(err) {
